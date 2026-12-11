@@ -28,7 +28,4 @@
 | :--- | :--- | :---: |
 | **🟠 Pull Dashboard** | Аналітика по напрямку **Pull** — ключові показники, візуалізації та динаміка. | [**Відкрити ↗**](https://romario076.github.io/Superhumans/Pull/Dashboard.html) |
 | **🟣 Statistic Dashboard** | Зведена статистика та аналітичні зрізи за період (**Statistics**). | [**Відкрити ↗**](https://romario076.github.io/Superhumans/Statistics/dashboard.html) |
-
-> **Примітка:** Якщо посилання на дашборд повертає `404`, перевірте точний регістр назви папки та файлу у репозиторії (`Pull/Dashboard.html` та `Statistics/dashboard.html`).
-
 ---
