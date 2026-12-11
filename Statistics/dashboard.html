@@ -1866,7 +1866,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f&lt;=n.e.c;++f)s[f]=ya(f);for(var c
 
     // ==================== DATA INITIALIZATION ====================
     function loadDataset(dataset) {
-      RAW = dataset;
+      RAW = {
+        meta: dataset?.meta || { sourceFile: 'Немає даних (завантажте .xlsx)' },
+        clients: Array.isArray(dataset?.clients) ? dataset.clients : [],
+        requests: Array.isArray(dataset?.requests) ? dataset.requests : [],
+        services: Array.isArray(dataset?.services) ? dataset.services : []
+      };
       // Заповнити порожні значення «Формат надання послуги» як «Невідомо»
       for (const s of RAW.services) {
         const fmt = (s['Формат надання послуги'] ?? '').toString().trim();
