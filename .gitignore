@@ -1,0 +1,6 @@
+*
+!*/
+!*.html
+!*.svg
+!README.md
+!.gitignore
