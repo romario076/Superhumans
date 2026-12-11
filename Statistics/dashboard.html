@@ -2782,16 +2782,6 @@
         const servsInP = mgrServices.filter(s => periodSet.has(ym(s['Дата надання послуги'])));
 
         // ---------- 1. OVERVIEW KPIs & TREND ----------
-        const coveredClients = mgrClients.filter(c => {
-          const s = ym(c['Дата першого звернення']);
-          const e = ym(c['Дата закриття клієнта (етап: завершено/пауза)']);
-          return (!s || s <= maxP) && (!e || e >= minP);
-        });
-        const inWorkRequests = mgrRequests.filter(r => {
-          const s = ym(r['Дата створення запиту']);
-          const e = ym(r['Дата завершення запиту']);
-          return (!s || s <= maxP) && (!e || e >= minP);
-        });
         const isActiveInRange = (startDate, endDate, fromYm, toYm) => {
           const s = ym(startDate);
           const e = ym(endDate);
@@ -2840,113 +2830,93 @@
             sub: 'Вкладка Клієнти · Усі в супроводі за Період',
             hero: true,
             filter: {
-              tab: 'clients', label: `Охоплені клієнти за Період (${periodLabels.join(', ')})`,
-              fn: r => {
-                const s = ym(r['Дата першого звернення']);
-                const e = ym(r['Дата закриття клієнта (етап: завершено/пауза)']);
-                return (!s || s <= maxP) && (!e || e >= minP);
-              }
+              tab: 'clients',
+              label: `Охоплені клієнти за Період (${periodLabels.join(', ')})`,
+              fn: r => isClientCovered(r, minP, maxP)
             }
-            fn: r => isClientCovered(r, minP, maxP)
-          }
-        },
-      {
-        label: 'Сумарно в роботі запитів за період',
-          value: cntR,
+          },
+          {
+            label: 'Сумарно в роботі запитів за період',
+            value: cntR,
             sub: 'Вкладка Запити · Усі в роботі за Період',
-              filter: {
-                tab: 'requests', label: `Запити в роботі за Період (${periodLabels.join(', ')})`,
-                  fn: r => {
-                    const s = ym(r['Дата створення запиту']);
-                    const e = ym(r['Дата завершення запиту']);
-                    return (!s || s <= maxP) && (!e || e >= minP);
-                  }
-        }
-        fn: r => isRequestInWork(r, minP, maxP)
-      }
-    },
-    {
-      label: 'Надано послуг за період',
-      value: cntS,
-      sub: 'Вкладка Послуги · Дата надання',
-      filter: {
-        tab: 'services', label: `Послуги за Період (${periodLabels.join(', ')})`,
-        fn: r => periodSet.has(ym(r['Дата надання послуги']))
-      }
-    },
-    {
-      label: 'У середньому запитів на 1 людину',
-      value: avgReq,
-      sub: `Запити · макс. Номер запиту по ${reqMaxByClient.size} ID`,
-      filter: {
-        tab: 'requests', label: `Запити з непорожнім Номером запиту (${periodLabels.join(', ')})`,
-        fn: r => periodSet.has(ym(r['Дата створення запиту'])) && Boolean((r['ID клієнта'] || '').trim()) && isPresentNum(r['Номер запиту'])
-      }
-    },
-    {
-      label: 'У середньому консультацій на 1 людину',
-      value: avgSrv,
-      sub: `Запити · ${sumCons} конс. ÷ ${consClientIds.size} ID`,
-      filter: {
-        tab: 'requests', label: `Запити з непорожньою кількістю консультацій (${periodLabels.join(', ')})`,
-        fn: r => periodSet.has(ym(r['Дата створення запиту'])) && Boolean((r['ID клієнта'] || '').trim()) && isPresentNum(r['Загальна кількість консультацій'])
-      }
-    }
-      ]);
-
-    makeTrendChart(
-      'chOverviewTrend',
-      periodLabels,
-      [
-        {
-          label: 'Кількість охоплених осіб',
-          color: '#000000',
-          data: periods.map(p => mgrClients.filter(c => {
-            const s = ym(c['Дата першого звернення']);
-            const e = ym(c['Дата закриття клієнта (етап: завершено/пауза)']);
-            return (!s || s <= p) && (!e || e >= p);
-          }).length)
-            data: periods.map(p => mgrClients.filter(c => isClientCovered(c, p, p)).length)
-        },
-        {
-          label: 'Кількість запитів, де розпочато супровід',
-          label: 'Сумарно в роботі запитів за період',
-          color: '#ff6634',
-          data: periods.map(p => mgrRequests.filter(r => ym(r['Дата створення запиту']) === p).length)
-            data: periods.map(p => mgrRequests.filter(r => isRequestInWork(r, p, p)).length)
-        },
-        {
-          label: 'Кількість наданих консультацій',
-          color: '#8a52ac',
-          data: periods.map(p => mgrServices.filter(s => ym(s['Дата надання послуги']) === p).length)
-        }
-      ],
-      (dsIdx, idx) => {
-        const p = periods[idx];
-        const pLbl = periodLabels[idx];
-        if (dsIdx === 0) {
-          return {
-            tab: 'clients',
-            label: `Охоплені особи: ${pLbl}`,
-            fn: r => {
-              const s = ym(r['Дата першого звернення']);
-              const e = ym(r['Дата закриття клієнта (етап: завершено/пауза)']);
-              return (!s || s <= p) && (!e || e >= p);
+            filter: {
+              tab: 'requests',
+              label: `Запити в роботі за Період (${periodLabels.join(', ')})`,
+              fn: r => isRequestInWork(r, minP, maxP)
             }
-              fn: r => isClientCovered(r, p, p)
-          };
-        } else if (dsIdx === 1) {
-          return { tab: 'requests', label: `Створені запити: ${pLbl}`, fn: r => ym(r['Дата створення запиту']) === p };
-          return {
-            tab: 'requests',
-            label: `Запити в роботі: ${pLbl}`,
-            fn: r => isRequestInWork(r, p, p)
-          };
-        } else {
-          return { tab: 'services', label: `Консультації: ${pLbl}`, fn: r => ym(r['Дата надання послуги']) === p };
-        }
-      }
-    );
+          },
+          {
+            label: 'Надано послуг за період',
+            value: cntS,
+            sub: 'Вкладка Послуги · Дата надання',
+            filter: {
+              tab: 'services',
+              label: `Послуги за Період (${periodLabels.join(', ')})`,
+              fn: r => periodSet.has(ym(r['Дата надання послуги']))
+            }
+          },
+          {
+            label: 'У середньому запитів на 1 людину',
+            value: avgReq,
+            sub: `Запити · макс. Номер запиту по ${reqMaxByClient.size} ID`,
+            filter: {
+              tab: 'requests',
+              label: `Запити з непорожнім Номером запиту (${periodLabels.join(', ')})`,
+              fn: r => periodSet.has(ym(r['Дата створення запиту'])) && Boolean((r['ID клієнта'] || '').trim()) && isPresentNum(r['Номер запиту'])
+            }
+          },
+          {
+            label: 'У середньому консультацій на 1 людину',
+            value: avgSrv,
+            sub: `Запити · ${sumCons} конс. ÷ ${consClientIds.size} ID`,
+            filter: {
+              tab: 'requests',
+              label: `Запити з непорожньою кількістю консультацій (${periodLabels.join(', ')})`,
+              fn: r => periodSet.has(ym(r['Дата створення запиту'])) && Boolean((r['ID клієнта'] || '').trim()) && isPresentNum(r['Загальна кількість консультацій'])
+            }
+          }
+        ]);
+
+        makeTrendChart(
+          'chOverviewTrend',
+          periodLabels,
+          [
+            {
+              label: 'Кількість охоплених осіб',
+              color: '#000000',
+              data: periods.map(p => mgrClients.filter(c => isClientCovered(c, p, p)).length)
+            },
+            {
+              label: 'Сумарно в роботі запитів за період',
+              color: '#ff6634',
+              data: periods.map(p => mgrRequests.filter(r => isRequestInWork(r, p, p)).length)
+            },
+            {
+              label: 'Кількість наданих консультацій',
+              color: '#8a52ac',
+              data: periods.map(p => mgrServices.filter(s => ym(s['Дата надання послуги']) === p).length)
+            }
+          ],
+          (dsIdx, idx) => {
+            const p = periods[idx];
+            const pLbl = periodLabels[idx];
+            if (dsIdx === 0) {
+              return {
+                tab: 'clients',
+                label: `Охоплені особи: ${pLbl}`,
+                fn: r => isClientCovered(r, p, p)
+              };
+            } else if (dsIdx === 1) {
+              return {
+                tab: 'requests',
+                label: `Запити в роботі: ${pLbl}`,
+                fn: r => isRequestInWork(r, p, p)
+              };
+            } else {
+              return { tab: 'services', label: `Консультації: ${pLbl}`, fn: r => ym(r['Дата надання послуги']) === p };
+            }
+          }
+        );
 
     // ---------- 2. PROFILE KPIs & CHARTS ----------
     const profNew = clientsInP;
