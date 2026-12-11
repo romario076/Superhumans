@@ -4,7 +4,7 @@
 
 <br/><br/>
 
-<a href="https://romario076.github.io/Superhumans/Pull/Dashboard.html">
+<a href="https://romario076.github.io/Superhumans/Pull/dashboard.html">
   <img src="https://img.shields.io/badge/Open_Dashboard-Pull_Analytics-ff6634?style=for-the-badge&logo=plotly&logoColor=white" alt="Pull Dashboard" />
 </a>
 &nbsp;&nbsp;
@@ -34,7 +34,7 @@
     <tr>
       <td><strong>🟠 Pull Dashboard</strong></td>
       <td>Аналітика по напрямку <strong>Pull</strong> — ключові показники, візуалізації та динаміка.</td>
-      <td align="center"><a href="https://romario076.github.io/Superhumans/Pull/Dashboard.html"><strong>Відкрити ↗</strong></a></td>
+      <td align="center"><a href="https://romario076.github.io/Superhumans/Pull/dashboard.html"><strong>Відкрити ↗</strong></a></td>
     </tr>
     <tr>
       <td><strong>🟣 Statistic Dashboard</strong></td>
