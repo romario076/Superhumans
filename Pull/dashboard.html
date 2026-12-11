@@ -13,6 +13,14 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              sage: '#bccecb',
+              orange: '#ff6634',
+              purple: '#8a52ac',
+              black: '#000000'
+            }
           }
         }
       }
@@ -40,7 +48,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-[#f4f7f6] text-black dark:bg-black dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
   <!-- Спливаюча підказка для графіків -->
   <div id="chartTooltip" class="chart-tooltip opacity-0 bg-slate-900/95 text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-slate-700/80 max-w-xs"></div>
@@ -81,43 +89,6 @@
         <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
       </div>
       <div id="modalBody" class="p-5 overflow-y-auto space-y-2.5 text-sm"></div>
-    </div>
-  </div>
-
-  <!-- Модальне вікно підключення Google Таблиці за посиланням -->
-  <div id="googleSheetModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">G</span>
-          <div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white">Підключити Google Таблицю</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Вставте посилання на документ із вкладками «Клієнти», «Запити», «Послуги»</p>
-          </div>
-        </div>
-        <button type="button" id="closeGoogleModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
-      </div>
-      <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <div>
-          <label for="googleSheetUrlInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
-            Посилання на Google Таблицю (URL)
-          </label>
-          <input type="url" id="googleSheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-xs text-slate-600 dark:text-slate-300 space-y-1">
-          <div class="font-semibold text-slate-800 dark:text-slate-200">Як надати доступ:</div>
-          <div>1. У Google Таблиці натисніть <strong>«Поділитися»</strong> → оберіть <strong>«Усі, хто має посилання» (Переглядач)</strong>.</div>
-          <div>2. Скопіюйте посилання з адресного рядка браузера та натисніть «Завантажити дані».</div>
-        </div>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
-        <button type="button" id="cancelGoogleModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-          Скасувати
-        </button>
-        <button type="button" id="loadGoogleSheetBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
-          Завантажити дані
-        </button>
-      </div>
     </div>
   </div>
 
@@ -168,7 +139,7 @@
         </div>
 
         <!-- Кнопка завантаження Excel -->
-        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
+        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#ff6634] hover:bg-[#e55526] text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
           </svg>
@@ -176,17 +147,17 @@
           <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" />
         </label>
 
-        <!-- Кнопка підключення Google Таблиці -->
-        <button type="button" id="openGoogleSheetModalBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-          </svg>
-          <span>Google Таблиця</span>
+        <!-- Кнопка демо-даних -->
+        <button type="button" id="resetDemoBtn" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-[#bccecb]/30 dark:hover:bg-slate-700 border border-[#bccecb] dark:border-slate-700 text-xs font-semibold text-black dark:text-slate-200 transition cursor-pointer">
+          Демо
         </button>
 
-        <!-- Кнопка демо-даних -->
-        <button type="button" id="resetDemoBtn" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">
-          Демо
+        <!-- Кнопка очищення всіх даних -->
+        <button type="button" id="clearAllDataBtn" title="Очистити всі дані з памʼяті" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#8a52ac] hover:bg-[#744194] text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+          <span>Очистити дані</span>
         </button>
 
         <!-- Перемикач теми -->
@@ -403,9 +374,9 @@
     // 1. ПАЛІТРА КОЛЬОРІВ ТА КОНСТАНТИ
     // =========================================================================
     const PALETTE = [
-      '#4f46e5', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4',
-      '#ec4899', '#f97316', '#14b8a6', '#6366f1', '#84cc16',
-      '#ef4444', '#0ea5e9', '#a855f7', '#eab308', '#64748b'
+      '#ff6634', '#8a52ac', '#bccecb', '#000000', '#ff8c66',
+      '#a87bc4', '#8fa8a4', '#333333', '#e04e1f', '#6e3d8c',
+      '#a3b8b5', '#525252', '#ffa688', '#c09cd6', '#738f8b'
     ];
 
     // =========================================================================
@@ -2342,40 +2313,6 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // Завантаження та обробка Google Таблиці за посиланням
-    async function handleGoogleSheetUrl(rawUrl) {
-      const url = String(rawUrl || '').trim();
-      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (!match) {
-        showToast('Невірний формат посилання. Вставте URL Google Таблиці (docs.google.com/spreadsheets/d/...).', 'error');
-        return;
-      }
-
-      const spreadsheetId = match[1];
-      const exportUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/export?format=xlsx`;
-      const loadBtn = document.getElementById('loadGoogleSheetBtn');
-      const origText = loadBtn.textContent;
-      loadBtn.disabled = true;
-      loadBtn.textContent = 'Завантаження...';
-
-      try {
-        const response = await fetch(exportUrl);
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const arrayBuffer = await response.arrayBuffer();
-        const workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
-        document.getElementById('googleSheetModal').classList.add('hidden');
-        processWorkbook(workbook, `Google Таблиця (${spreadsheetId.slice(0, 8)}…)`);
-      } catch (err) {
-        console.error(err);
-        showToast('Не вдалося завантажити Google Таблицю. Перевірте, що відкрито доступ «Усі, хто має посилання».', 'error');
-      } finally {
-        loadBtn.disabled = false;
-        loadBtn.textContent = origText;
-      }
-    }
-
     // =========================================================================
     // 12. ОНОВЛЕННЯ СПИСКУ МЕНЕДЖЕРІВ ТА ЗАГАЛЬНИЙ РЕНДЕР
     // =========================================================================
@@ -2516,33 +2453,32 @@
         }
       });
 
-      // Модальне вікно Google Таблиці
-      const googleModal = document.getElementById('googleSheetModal');
-      document.getElementById('openGoogleSheetModalBtn').addEventListener('click', () => {
-        googleModal.classList.remove('hidden');
-        document.getElementById('googleSheetUrlInput').focus();
-      });
-      document.getElementById('closeGoogleModalBtn').addEventListener('click', () => googleModal.classList.add('hidden'));
-      document.getElementById('cancelGoogleModalBtn').addEventListener('click', () => googleModal.classList.add('hidden'));
-      googleModal.addEventListener('click', e => {
-        if (e.target.id === 'googleSheetModal') googleModal.classList.add('hidden');
-      });
-      document.getElementById('loadGoogleSheetBtn').addEventListener('click', () => {
-        handleGoogleSheetUrl(document.getElementById('googleSheetUrlInput').value);
-      });
-      document.getElementById('googleSheetUrlInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          handleGoogleSheetUrl(e.target.value);
-        }
-      });
-
       document.body.addEventListener('dragover', e => e.preventDefault());
       document.body.addEventListener('drop', e => {
         e.preventDefault();
         if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
           handleExcelUpload(e.dataTransfer.files[0]);
         }
+      });
+
+      document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+        state.clients = [];
+        state.requests = [];
+        state.services = [];
+        state.servicesColumns = [];
+        state.selectedManager = 'ALL';
+        state.chartFilter = null;
+        state.currentPage = 1;
+        const fileInput = document.getElementById('excelFileInput');
+        if (fileInput) fileInput.value = '';
+        const searchInput = document.getElementById('tableSearchInput');
+        if (searchInput) searchInput.value = '';
+        const badge = document.getElementById('datasetBadge');
+        badge.textContent = 'Дані очищено (персональні дані відсутні)';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#bccecb]/50 text-black dark:bg-slate-800 dark:text-slate-200';
+        populateManagerDropdown();
+        renderDashboard();
+        showToast('Усі дані очищено. Персональні дані видалено з памʼяті.');
       });
 
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
