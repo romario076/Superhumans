@@ -26,6 +26,6 @@
 
 | Дашборд | Опис та призначення | Пряме посилання |
 | :--- | :--- | :---: |
-| **🟠 Pull Dashboard** | Аналітика по напрямку **Pull** — ключові показники, візуалізації та динаміка. | [**Відкрити ↗**](https://romario076.github.io/Superhumans/Pull/Dashboard.html) |
+| **🟠 Pull Dashboard** | Аналітика по напрямку **Pull** — ключові показники, візуалізації та динаміка. | [**Відкрити ↗**](https://romario076.github.io/Superhumans/Pull/dashboard.html) |
 | **🟣 Statistic Dashboard** | Зведена статистика та аналітичні зрізи за період (**Statistics**). | [**Відкрити ↗**](https://romario076.github.io/Superhumans/Statistics/dashboard.html) |
 ---
