@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Header Banner у корпоративних кольорах -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,50:8a52ac,100:ff6634&height=210&section=header&text=Superhumans&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Analytical%20Dashboards%20%26%20Data%20Insights&descSize=20&descColor=bccecb&descAlignY=62" width="100%" alt="Superhumans Banner" />
+<img src="./assets/banner.svg" width="100%" alt="Superhumans Banner" />
 
 <br/>
 
