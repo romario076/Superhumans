@@ -3822,16 +3822,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f&lt;=n.e.c;++f)s[f]=ya(f);for(var c
     });
 
     document.getElementById('clearDataBtn').addEventListener('click', () => {
-      if (!confirm('Очистити всі дані з дешборду та завантажити чистий HTML-файл без жодних даних усередині?')) return;
+      if (!confirm('Очистити всі дані з дешборду?')) return;
       const emptyData = { meta: { sourceFile: 'Немає даних (завантажте .xlsx)' }, clients: [], requests: [], services: [] };
       document.getElementById('embedded-data').textContent = '{}';
       loadDataset(emptyData);
-      const cleanHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Superhumans_Dashboard_Clean.html';
-      a.click();
     });
 
     // ==================== FORMAT GUIDE MODAL ====================
